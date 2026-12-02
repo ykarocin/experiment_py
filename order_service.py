@@ -1,7 +1,13 @@
-from .cart import Cart
-from .discount_service import DiscountService
-from .payment_service import PaymentService
-from .user import User
+if __package__:
+    from .cart import Cart
+    from .discount_service import DiscountService
+    from .payment_service import PaymentService
+    from .user import User
+else:
+    from cart import Cart
+    from discount_service import DiscountService
+    from payment_service import PaymentService
+    from user import User
 
 
 class OrderService:
@@ -27,13 +33,10 @@ class OrderService:
             self._handle_error(e)
 
     def _calculate_total(self, cart: Cart) -> float:
-        total = 0.0
-        for p in cart.get_products():
-            total += p.get_price()
-        return total
+        return cart.calculate_total_with_tax() # current change
 
     def _confirm_order(self, user: User, cart: Cart, value: float) -> None:
-        print(f"Order confirmed for user {user.get_id()}")
+        print(f"Order Ok for user {user.get_id()}") # current change
 
     def _handle_error(self, e: Exception) -> None:
         print(f"Checkout error: {e}")

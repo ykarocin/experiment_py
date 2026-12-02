@@ -1,6 +1,9 @@
 from typing import List
 
-from .product import Product
+if __package__:
+    from .product import Product
+else:
+    from product import Product
 
 
 class Cart:
@@ -21,7 +24,7 @@ class Cart:
     def get_item_count(self) -> int:
         return len(self._products)
 
-    def sum_prices(self) -> float:
+    def calculate_total_with_tax(self) -> float: # current change
         total = 0.0
         for p in self._products:
             total += p.get_price()
